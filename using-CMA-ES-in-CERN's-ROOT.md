@@ -1,6 +1,8 @@
 **This is a work in progress, support for ROOT is under continuous improvement**
 
-libcmaes can be used from CERN's ROOT6 as a replacement or addition to Minuit2 optimizer.
+libcmaes can be used from CERN's ROOT6 as a replacement or addition to Minuit2 optimizer. It is designed to be used from ROOT6 **exactly** as Minuit2 is used, so code using Minuit2 should be easily run against CMA-ES.
+
+**Note: at this early stage, not all features of Minuit2, such as subroutines Minos and Contour, are ported to CMA-ES. This is a work in progress.**
 
 Below are instructions for testing it out. 
 
