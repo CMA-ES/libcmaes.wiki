@@ -1,6 +1,6 @@
 ### This is support for black-box optimization with CMA-ES from within ROOT (http://root.cern.ch/drupal/).
 
-**This is a work in progress, support for ROOT is under continuous improvement**
+**This is a work in progress, support for ROOT is under continuous improvement, see #13 **
 
 libcmaes can be used from CERN's ROOT6 as a replacement or addition to Minuit2 optimizer. It is designed to be used from ROOT6 **exactly** as Minuit2 is used, so code using Minuit2 should be easily run against CMA-ES.
 
