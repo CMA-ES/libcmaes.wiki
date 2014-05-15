@@ -6,7 +6,7 @@ Below are instructions for testing it out.
 
 **Beware: at the moment support is alpha, this is NO production code**
 
-## Building ROOT6 and libcmaes
+### Building ROOT6 and libcmaes
 As for now, the only way to use libcmaes is from ROOT6, using the following special repository, and compiling it from sources (1): https://github.com/beniz/root/tree/cmaes4root_master
 
 Proceed with the following steps:
@@ -26,7 +26,15 @@ make
 ````
 use make -jx where x is the number of cores on your system in order to minimize the building time.
 
-## Running an example with CMA-ES
+### Running an example with CMA-ES
+To run the basic fitting of a Gaussian, originally taken from Minuit2's tutorial files, do:
+````
+root
+.L tutorials/fit/cmaesGausFit.C++g
+cmaesGausFit()
+````
+You should see a plot similar to 
+![cmaes_gaus_fit_root_errors](https://cloud.githubusercontent.com/assets/3530657/2890890/4d96ae1c-d52d-11e3-9610-f24790b23e98.png)
 
 (1) more convenient ways will be provided.
 (2) we recommend building support for both minuit2 (i.e. for comparison to CMA-ES) and debug. 
