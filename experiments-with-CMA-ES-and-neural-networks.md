@@ -8,6 +8,8 @@ At the moment, there's built-in support for two public datasets from machine lea
 
 The goal of these experiments is to assess the scaling of CMA-ES algorithms, and the coupling of CMA-ES with gradient information (so-called 'solution injection' procedure). The code for both experiments lies in the examples/ repository. From these results, it might be possible to research various improvements to CMA-ES and related algorithms, along with improvements for scaling beyond current capabilities.
 
+At this stage, these experiments cannot be expected to be competitive with state-of-the art solutions.
+
 In order to proceed with either experiment, here are the steps to follow:
 ````
 git checkout nn_ex
