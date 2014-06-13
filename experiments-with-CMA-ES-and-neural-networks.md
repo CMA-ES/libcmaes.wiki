@@ -46,5 +46,11 @@ This uses 500 steps of sep-active-CMA-ES to directly optimize the AMS objective 
 
 This should report something like:
 ````
+**** training set:
+precision=0.714672 / recall=0.705301 / accuracy=0.745444 / f1=0.709956
+max ams=6.18563 / ams=0.400734
 
+**** testing set:
+precision=0.70864 / recall=0.703793 / accuracy=0.741 / f1=0.706208
+max ams=0.775471 / ams=0.125018
 ````
