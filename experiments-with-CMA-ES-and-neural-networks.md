@@ -18,6 +18,8 @@ make
 cd examples/
 ````
 
+**Note: the experiments below are voluntarily limited to a short number of optimization steps in order to yield fast reproducible examples**
+
 #### MNIST
 In order to learn and test over the MNIST dataset, you first need to download the data, either from Kaggle website, either from http://juban.free.fr/stuff/datasets/mnist/train.tar.gz and unzip/untar it to the repository. 
 
