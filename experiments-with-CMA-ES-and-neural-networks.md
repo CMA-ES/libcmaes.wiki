@@ -32,8 +32,40 @@ This uses 200 steps of sep-active-CMA-ES in 79510-D and uses one injected gradie
 ./nn_mnist -fdata train.csv -check_grad
 ````
 
-This should yield something close to:
+This should yield something similar to:
 ````
+INFO - iter=200 / evals=7400 / f-value=0.879109 / sigma=0.0974141 / last_iter=13466
+status: 9
+cmat:
+813   0  12  16   3  21  15   7   9   3
+  2 928  14   4   1   2   4   4  34   0
+ 11  18 762  31  26  11  34  12  21  11
+ 30   4  35 693   2  42   6  12  60  16
+  3   6   8  14 655   6  24  15  23 126
+ 67  32   6  78  10 505  20  18  65  13
+ 33   6  37  11  25  20 744   3   7   6
+ 19  12  27  14  23   8   5 740  15  72
+ 16  45  34  41   5  76   4   3 593  32
+  5  11   6  33  76  14   4  71  34 647
+training set:
+precision=0.783659 / recall=0.782891
+accuracy=0.786667
+f1=0.783275
+cmat:
+87  0  1  0  0  3  0  1  0  0
+ 0 96  1  0  0  1  0  0  4  0
+ 1  1 81  9  1  3  2  5  4  1
+ 2  0  4 90  0  3  4  0  5  1
+ 2  5  1  0 61  0  2  1  6  9
+ 8  4  1  8  2 57  3  4  4  1
+ 1  1  2  1  2  4 98  1  0  1
+ 0  3  3  1  1  1  0 88  2  5
+ 1  2  7  8  0  7  1  1 70  4
+ 0  1  1  4  4  1  0  4  3 76
+testing set:
+precision=0.803087 / recall=0.801385
+accuracy=0.804
+f1=0.802235
 ````
 
 Several other options are available, from plotting CMA-ES output, choosing among sigmoid and tanh (default) units, modifying sigma and lambda, there are listed with:
