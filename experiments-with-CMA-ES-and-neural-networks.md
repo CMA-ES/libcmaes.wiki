@@ -5,3 +5,19 @@ The branch https://github.com/beniz/libcmaes/tree/nn_ex (nn_ex) contains code fo
 At the moment, there's built-in support for two public datasets from machine learning competitions:
 * MNIST for handwritten digits recognition, http://www.kaggle.com/c/digit-recognizer
 * Higgs boson challenge, https://www.kaggle.com/c/higgs-boson
+
+The goal of these experiments is to assess the scaling of CMA-ES algorithms, and the coupling of CMA-ES with gradient information (so-called 'solution injection' procedure). The code for both experiments lies in the examples/ repository. From these results, it might be possible to research various improvements to CMA-ES and related algorithms, along with improvements for scaling beyond current capabilities.
+
+In order to proceed with either experiment, here are the steps to follow:
+````
+git checkout nn_ex
+./configure
+make
+cd examples/
+````
+
+In order to learn and test over the MNIST dataset, you first need to download the data, either from Kaggle website, either from http://juban.free.fr/stuff/datasets/mnist/train.tar.gz and unzip/untar it to the repository. Now, to train a single layer ANN with 100 hidden neurons over 900 examples, testing it on 100:
+````
+./nn_mnist -fdata train.csv -n 1000 -maxsolveiter 200 --with_gradient -testp 10 -hlayer 100
+````
+This uses 200 steps of sep-active-CMA-ES.
