@@ -18,7 +18,10 @@ make
 cd examples/
 ````
 
-In order to learn and test over the MNIST dataset, you first need to download the data, either from Kaggle website, either from http://juban.free.fr/stuff/datasets/mnist/train.tar.gz and unzip/untar it to the repository. Now, to train a single layer ANN with 100 hidden neurons over 9000 examples, testing it on 1000:
+#### MNIST
+In order to learn and test over the MNIST dataset, you first need to download the data, either from Kaggle website, either from http://juban.free.fr/stuff/datasets/mnist/train.tar.gz and unzip/untar it to the repository. 
+
+To train a single layer ANN with 100 hidden neurons over 9000 examples, testing it on 1000:
 ````
 ./nn_mnist -fdata train.csv -n 10000 -maxsolveiter 200 --with_gradient -testp 10 -hlayer 100
 ````
@@ -26,3 +29,13 @@ This uses 200 steps of sep-active-CMA-ES in 79510-D and uses one injected gradie
 ````
 ./nn_mnist -fdata train.csv -check_grad
 ````
+
+Several other options are available, from plotting CMA-ES output, choosing among sigmoid and tanh (default) units, modifying sigma and lambda, there are listed with:
+````
+./nn_mnist --help
+````
+
+#### Higgs Challenge
+Get the data either from Kaggle or from http://juban.free.fr/stuff/datasets/higgs/training.zip and unzip it to the repository. 
+
+To train a single layer ANN with 100 hidden neurons over xxx, testing it over xxx:
