@@ -42,7 +42,7 @@ To train a single layer ANN with 30 hidden neurons over 10000 examples, testing 
 ````
 ./nn_higgs -fdata training.csv -n 10000 -maxsolveiter 500 -testp 10 -hlayer 30
 ````
-This uses 500 steps of sep-active-CMA-ES to directly optimize the AMS objective function in xxx-D, and *no* gradient information. Note that the algorithm maximizes the AMS by minimizing its negation instead.
+This uses 500 steps of sep-active-CMA-ES to directly optimize the AMS objective function in 992-D, and *no* gradient information. Note that the algorithm maximizes the AMS by minimizing its negation instead.
 
 This should report something like:
 ````
@@ -54,3 +54,7 @@ max ams=6.18563 / ams=0.400734
 precision=0.70864 / recall=0.703793 / accuracy=0.741 / f1=0.706208
 max ams=0.775471 / ams=0.125018
 ````
+
+For the run above, the sep-active-CMA-ES internals can be plotted:
+![](http://juban.free.fr/stuff/datasets/higgs/higgs_h30_i500_t10000.png)
+Note that the AMS is being maximized, so the f-value increases over time.
