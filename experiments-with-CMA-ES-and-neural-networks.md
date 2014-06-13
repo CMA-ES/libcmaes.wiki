@@ -38,8 +38,13 @@ Several other options are available, from plotting CMA-ES output, choosing among
 #### Higgs Challenge
 Get the data either from Kaggle or from http://juban.free.fr/stuff/datasets/higgs/training.zip and unzip it to the repository. 
 
-To train a single layer ANN with 100 hidden neurons over xxx, testing it over xxx:
+To train a single layer ANN with 30 hidden neurons over 10000 examples, testing it over 1000:
 ````
-./nn_higgs -fdata training.csv -n 1000 -maxsolveiter 500 -testp 10 -hlayer 100
+./nn_higgs -fdata training.csv -n 10000 -maxsolveiter 500 -testp 10 -hlayer 30
 ````
 This uses 500 steps of sep-active-CMA-ES to directly optimize the AMS objective function in xxx-D, and *no* gradient information. Note that the algorithm maximizes the AMS by minimizing its negation instead.
+
+This should report something like:
+````
+
+````
