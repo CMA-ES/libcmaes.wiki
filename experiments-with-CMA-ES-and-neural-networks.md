@@ -30,6 +30,10 @@ This uses 200 steps of sep-active-CMA-ES in 79510-D and uses one injected gradie
 ./nn_mnist -fdata train.csv -check_grad
 ````
 
+This should yield something close to:
+````
+````
+
 Several other options are available, from plotting CMA-ES output, choosing among sigmoid and tanh (default) units, modifying sigma and lambda, there are listed with:
 ````
 ./nn_mnist --help
