@@ -41,5 +41,17 @@ cmaesGausFit()
 You should see a plot similar to 
 ![cmaes_gaus_fit_root_errors](https://cloud.githubusercontent.com/assets/3530657/2890890/4d96ae1c-d52d-11e3-9610-f24790b23e98.png)
 
+### Running a benchmark comparison of CMA-ES and Minuit2
+
+To run the current benchmark and visualize results, take the following steps:
+````
+root
+.L tutorials/fit/cmaesFullBench.C
+run_experiments(10)
+python math/cmaes/test/cmaesFullBench.py
+````
+
+This should show a series of histograms comparing results from both optimizers on a selection of problems.
+
 (1) more convenient ways will be provided.
-(2) we recommend building support for both minuit2 (i.e. for comparison to CMA-ES) and debug. 
+(2) we recommend building support for both Minuit2 (i.e. for comparison to CMA-ES) and debug. 
