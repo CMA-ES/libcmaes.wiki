@@ -53,5 +53,17 @@ python math/cmaes/test/cmaesFullBench.py
 
 This should show a series of histograms comparing results from both optimizers on a selection of problems.
 
+### Options to the CMA-ES minimizers within ROOT
+There's built-in control for several hyper-parameters and options of CMA-ES:
+* several flavors of the algorithm are available, and can be choosen at creation of the Minimizer object:
+````
+TVirtualFitter::SetDefaultFitter(``acmaes'');
+````
+or
+````
+ROOT::Fit::Fitter fitter;
+fitter.Config().SetMinimizer(``cmaes'',''acmaes'');
+````
+The available algorithms are: cmaes, ipop, bipop, acmaes, aipop, abipop, sepcmaes, sepipop, sepbipop. 'acmaes' should be the most appropriate in most cases, and 'sepacmaes' when the number of dimensions nears a thousand.
 (1) more convenient ways will be provided.
 (2) we recommend building support for both Minuit2 (i.e. for comparison to CMA-ES) and debug. 
