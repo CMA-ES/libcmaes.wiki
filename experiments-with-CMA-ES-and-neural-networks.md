@@ -76,7 +76,7 @@ Several other options are available, from plotting CMA-ES output, choosing among
 #### Higgs Challenge
 Get the data either from Kaggle or from http://juban.free.fr/stuff/datasets/higgs/training.zip and unzip it to the repository. 
 
-To train a single layer ANN with 30 hidden neurons over 10000 examples, testing it over 1000:
+To train a single layer ANN with 30 hidden neurons over 9000 examples, testing it over 1000:
 ````
 ./nn_higgs -fdata training.csv -n 10000 -maxsolveiter 500 -testp 10 -hlayer 30
 ````
