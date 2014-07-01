@@ -16,6 +16,7 @@ As for now, the only way to use libcmaes is from ROOT6, using the following spec
 Proceed with the following steps:
 * get and install libcmaes into your home repository (or globally on your system, remove the --prefix option to the configure script below):
 ```
+git clone https://github.com/beniz/libcmaes.git
 git branch minos
 ./configure --prefix=/home/yourhome
 make
