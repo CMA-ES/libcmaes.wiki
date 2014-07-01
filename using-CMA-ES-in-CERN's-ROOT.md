@@ -65,6 +65,25 @@ or
 ROOT::Fit::Fitter fitter;
 fitter.Config().SetMinimizer(``cmaes'',''acmaes'');
 ````
-The available algorithms are: cmaes, ipop, bipop, acmaes, aipop, abipop, sepcmaes, sepipop, sepbipop. 'acmaes' should be the most appropriate in most cases, and 'sepacmaes' when the number of dimensions nears a thousand.
+The available algorithms are: `cmaes, ipop, bipop, acmaes, aipop, abipop, sepcmaes, sepipop, sepbipop`. 
+
+'acmaes' should be the most appropriate in most cases, and 'sepacmaes' when the number of dimensions nears a thousand.
+
+The options below are not required, but can be used by filling up a MinimizerOptions object beforehand:
+````
+const char *fitter = "acmaes"
+TVirtualFitter::SetDefaultFitter(fitter);
+ROOT::Math::IOptions &opts = ROOT::Math::MinimizerOptions::Default(fitter);
+opts.SetIntValue("lambda",100);
+````
+Options below are not activated by default:
+* 'sigma': initial step-size
+* 'lambda': number of offsprings at each generation
+* 'noisy': flag that updates some hyper-parameters if the objective function is noisy
+* 'restarts': maximum number of restarts, only applies to ipop, bipop, aipop, abipop, sepipop and sepbipop
+* 'ftarget': the objective function target that stops optimization when reached, useful when the final value is known, e.g. 0
+* 'fplot': output file in libcmaes format for later plotting of eigenvalues and state convergence, mostly for debug purposes
+* 'lscaling': automatic linear scaling of parameters with auto-selection of step-size sigma, usually recommended if results are not satisfactory.
+
 (1) more convenient ways will be provided.
 (2) we recommend building support for both Minuit2 (i.e. for comparison to CMA-ES) and debug. 
