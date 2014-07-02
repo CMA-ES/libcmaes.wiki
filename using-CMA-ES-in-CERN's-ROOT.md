@@ -42,6 +42,15 @@ cmaesGausFit()
 You should see a plot similar to 
 ![cmaes_gaus_fit_root_errors](https://cloud.githubusercontent.com/assets/3530657/2890890/4d96ae1c-d52d-11e3-9610-f24790b23e98.png)
 
+To quick test competitiveness against Minuit2:
+````
+root
+.L tutorials/fit/cmaesFitBench.C
+ cmaesFitBench()
+````
+You should witness a plot similar to
+![](http://juban.free.fr/libcmaes/cmaes_minuit2_competitive.png)
+
 ### Running a benchmark comparison of CMA-ES and Minuit2
 
 To run the current benchmark and visualize results, take the following steps:
