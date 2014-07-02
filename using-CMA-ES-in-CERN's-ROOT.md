@@ -49,7 +49,7 @@ root
  cmaesFitBench()
 ````
 You should witness a plot similar to
-![](http://juban.free.fr/libcmaes/cmaes_minuit2_competitive.png)
+![](http://juban.free.fr/stuff/libcmaes/cmaes_minuit2_competitive.png)
 
 ### Running a benchmark comparison of CMA-ES and Minuit2
 
