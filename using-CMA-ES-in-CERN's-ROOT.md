@@ -18,7 +18,7 @@ Proceed with the following steps:
 ```
 git clone https://github.com/beniz/libcmaes.git
 git branch minos
-./configure --prefix=/home/yourhome
+./configure --prefix=/home/yourusername
 make
 make install
 ```
@@ -27,7 +27,7 @@ make install
 ````
 git clone https://github.com/beniz/root/tree/cmaes4root_master
 cd root
-./configure --enable-minuit2 --build=debug
+./configure --enable-minuit2 --build=debug --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
 make
 ````
 use make -jx where x is the number of cores on your system in order to minimize the building time.
