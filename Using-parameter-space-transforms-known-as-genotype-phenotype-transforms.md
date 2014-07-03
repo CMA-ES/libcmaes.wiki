@@ -55,3 +55,5 @@ int main(int argc, char *argv[])
   return cmasols._run_status;
 }
 ```
+
+The only requirement in the code above are the two functions genof and phenof of type TransFunc.
