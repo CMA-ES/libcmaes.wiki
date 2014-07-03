@@ -1,3 +1,5 @@
+To find the minimum of an objective function is a four steps process: define an objective function, a CMAParameters object that contains input details to the algorithm, call on the optimizer, and finally get a CMASolutions object that contains the optimization results.
+
 ```C++
 #include "cmaes.h"
 #include <iostream>
