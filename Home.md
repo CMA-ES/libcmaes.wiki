@@ -104,6 +104,9 @@ The library comes with an integrated documentation of the API at code level. The
 ```
 The html documentation will then be found in doc/html/index.html
 
+This API documentation is also available online:
+http://beniz.github.io/libcmaes/doc/html/index.html
+
 #### 4. Using libcmaes 
   1. Optimizing a function
   2. Visualizing optimization results and convergence
