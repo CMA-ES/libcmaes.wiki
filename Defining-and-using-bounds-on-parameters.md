@@ -6,7 +6,7 @@ Box-type bounds are part of those transforms but at this stage the following ste
 
 #### Definition of box-type bounds
 Define bounds in two arrays of proper dimension:
-```
+```C++
 int dim = 10; // problem dimensions.                                                                          
 double sigma = 0.1;
 double lbounds[dim],ubounds[dim]; // arrays for lower and upper parameter bounds, respectively                
@@ -28,7 +28,7 @@ Pay careful attention that the starting point x0 lies within bounds.
 
 #### Full example
 The following example is available in examples/sample-code-bounds.cc
-```
+```C++
 #include "cmaes.h"
 #include <iostream>
 
