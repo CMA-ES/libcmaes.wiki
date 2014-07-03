@@ -33,4 +33,4 @@ The library supports fixing one or more parameters' values before optimization t
 
 This is achieved by calling [CMAParameters.set_fixed_p](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAParameters.html#a73af8cdc07dc3388c40a27ddbdea96b4) function.
 
-The fixed parameters then retain their values until [CMAParameters.unset_fixed_p]() is called.
+The fixed parameters then retain their values until [CMAParameters.unset_fixed_p](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAParameters.html#adb4f043e62081a8910d54f87db3b6ef4) is called.
