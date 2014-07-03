@@ -8,9 +8,9 @@ The library exposes a set of simple structures to the user. Below, the function 
 
 #### 1. Building and installing libcmaes
 
-Dependencies:
-
-- [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) for all matrix operations;
+Requirements and dependencies:
+- gcc 4.7 or higher (mandatory)
+- [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) for all matrix operations (mandatory);
 - [glog](https://code.google.com/p/google-glog/) for logging events and debug (optional);
 - [gflags](https://code.google.com/p/gflags/) for command line parsing (optional);
 - [gtest](https://code.google.com/p/googletest/) for unit testing (optional).
