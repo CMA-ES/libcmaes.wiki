@@ -10,6 +10,7 @@ you can now benchmark any of the implemented flavors of CMA-ES (beware, this mak
 ./bbobexperiment -alg bipop
 ```
 for the command above, results will be in repository bipop_bbob
+
 See (1) for more information and details.
 
 #### References
