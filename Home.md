@@ -47,6 +47,36 @@ All available options to configure can be listed with:
 ```
 
 #### 2. Quick start
+Below is a simple typical example, available from examples/sample-code.cc
+
+```C++
+#include "cmaes.h"
+#include <iostream>
+
+using namespace libcmaes;
+
+FitFunc fsphere = [](const double *x, const int N)
+{
+  double val = 0.0;
+  for (int i=0;i<N;i++)
+    val += x[i]*x[i];
+  return val;
+};
+
+int main(int argc, char *argv[])
+{
+  int dim = 10; // problem dimensions.                                                                    
+  //int lambda = 100; // offsprings at each generation.
+  //CMAParameters cmaparams(dim,lambda);
+  CMAParameters<> cmaparams(dim);
+  //cmaparams._algo = BIPOP_CMAES;                                                                        
+  CMASolutions cmasols = cmaes<>(fsphere,cmaparams);
+  std::cout << "best solution: " << cmasols << std::endl;
+  std::cout << "optimization took " << cmasols._elapsed_time / 1000.0 << " seconds\n";
+  return cmasols._run_status;
+}
+```
+
 #### 3. Library structures and API
 #### 4. Using libcmaes 
   1. Optimizing a function
