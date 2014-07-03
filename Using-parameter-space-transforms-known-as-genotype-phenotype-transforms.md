@@ -2,10 +2,56 @@ libcmaes supports a range of transforms from the original parameter space, refer
 
 These transforms have a variety of usages, that can be combined:
 
-- apply bound control to the original parameter space, see [Bounds on Parameters](https://github.com/beniz/libcmaes/wiki/Defining-and-using-bounds-on-parameters) for the steps for applying bounds only without diving into the more complex transforms;
+1- apply bound control to the original parameter space, see [Bounds on Parameters](https://github.com/beniz/libcmaes/wiki/Defining-and-using-bounds-on-parameters) for the steps for applying bounds only without diving into the more complex transforms;
 
-- apply a linear or non-linear transformation to the phenotype space in order to achieve similar sensitivity across all parameters (see [Nikolaus Hansen's page](https://www.lri.fr/~hansen/cmaes_inmatlab.html#practical) for more hints about this);
+2- apply a linear or non-linear transformation to the phenotype space in order to achieve similar sensitivity across all parameters (see [Nikolaus Hansen's page](https://www.lri.fr/~hansen/cmaes_inmatlab.html#practical) for more hints about this);
 
-- apply a custom transform, as needed by external applications.
+3- apply a custom transform, as needed by external applications.
 
 These usages can all be achieved through the generic genotype / phenotype transformation scheme built in libcmaes.
+
+#### Achieving similar parameter sensitivity through linear scaling
+
+#### Applying custom transforms
+It is rather straightforward to define custom transforms. The following code is available in examples/sample-code-genopheno.cc and demonstrates how to use a simple bijective transform:
+
+```C++
+#include "cmaes.h"
+#include <iostream>
+
+using namespace libcmaes;
+
+FitFunc fsphere = [](const double *x, const int N)
+{
+  double val = 0.0;
+  for (int i=0;i<N;i++)
+    val += x[i]*x[i];
+  return val;
+};
+
+// dummy genotype / phenotype transform functions.                                                              
+TransFunc genof = [](const double *ext, double *in, const int &dim)
+{
+  for (int i=0;i<dim;i++)
+    in[i] = 2.0*ext[i];
+};
+
+TransFunc phenof = [](const double *in, double *ext, const int &dim)
+{
+  for (int i=0;i<dim;i++)
+    ext[i] = 0.5*in[i];
+};
+
+int main(int argc, char *argv[])
+{
+  int dim = 10; // problem dimensions.                                                                          
+  std::vector<double> x0(dim,1.0);
+  double sigma = 0.1;                                                    
+  GenoPheno<> gp(genof,phenof);
+  CMAParameters<> cmaparams(dim,&x0.front(),sigma,-1,0,gp); // -1 for automatically decided lambda.             
+  CMASolutions cmasols = cmaes<>(fsphere,cmaparams);
+  std::cout << "best solution: " << cmasols << std::endl;
+  std::cout << "optimization took " << cmasols._elapsed_time / 1000.0 << " seconds\n";
+  return cmasols._run_status;
+}
+```
