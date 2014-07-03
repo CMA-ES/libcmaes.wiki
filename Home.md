@@ -14,6 +14,7 @@ The library exposes a set of simple structures to the user. Below, the function 
 - [glog](https://code.google.com/p/google-glog/) for logging events and debug (optional);
 - [gflags](https://code.google.com/p/gflags/) for command line parsing (optional);
 - [gtest](https://code.google.com/p/googletest/) for unit testing (optional).
+- [doxygen](http://www.stack.nl/~dimitri/doxygen/) for generating the API documentation (optional).
 
 
 ```
@@ -89,6 +90,20 @@ g++ -fopenmp -std=gnu++11 -I/path/to/eigen3/ -I/home/username/include/libcmaes -
 ```
 
 #### 3. Library structures and API
+The library uses object-oriented [policy-based design](https://en.wikipedia.org/wiki/Policy-based_design) and makes extensive use of templates. However, no knowledge of templates is required to use the library.
+
+The main structures are:
+* the FitFunc object that captures the objective function to be optimized
+* the CMAParameter object that captures hyper-parameters and inputs to the optimizer, i.e. offprings per iteration, initial step-size, initial search point in parameter space
+* the ESOptimizer object from which the optimizer algorithm runs; this object is abstracted away for simple usage and thus remains optional and unseen in most applications
+* the CMASolution object that captures all outputs of optimization, from running status and error code, to actual best solution in parameter space, best objective function value, ...
+
+The library comes with an integrated documentation of the API at code level. The documentation can be generated from the main repository as follows:
+```
+ doxygen doc/Doxyfile
+```
+The html documentation will then be found in doc/html/index.html
+
 #### 4. Using libcmaes 
   1. Optimizing a function
   2. Visualizing optimization results and convergence
