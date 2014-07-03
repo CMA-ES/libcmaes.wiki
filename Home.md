@@ -108,14 +108,15 @@ This API documentation is also available online:
 http://beniz.github.io/libcmaes/doc/html/index.html
 
 #### 4. Using libcmaes 
-  1. Optimizing a function
-  2. Visualizing optimization results and convergence
-  3. Defining and using bounds on parameters
-  4. Using parameter space transforms known as genotype/phenotype transforms
-  5. Using a custom progress function
-  6. Using a user-defined gradient function
-  7. Defining a custom algorithm based on libcmaes primitives
-  8. Compiling and running BBOB'2013 benchmark
+  1. [[Optimizing a function]]
+  2. [[Visualizing optimization results and convergence]]
+  3. [[Defining and using bounds on parameters]]
+  4. [[Using parameter space transforms known as genotype/phenotype transforms]]
+  5. [[Using a custom progress function]]
+  6. [[Using a user-defined gradient function]]
+  7. [[Defining a custom algorithm based on libcmaes primitives]]
+  8. [[Compiling and running BBOB'2013 benchmark]]
+
 #### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
   2. [[experiments with CMA-ES and neural networks]]
