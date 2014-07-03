@@ -8,7 +8,43 @@ The library exposes a set of simple structures to the user. Below, the function 
 
 1. Building and installing libcmaes
 
+Dependencies:
 
+- [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) for all matrix operations;
+- [glog](https://code.google.com/p/google-glog/) for logging events and debug (optional);
+- [gflags](https://code.google.com/p/gflags/) for command line parsing (optional);
+- [gtest](https://code.google.com/p/googletest/) for unit testing (optional).
+
+
+```
+sudo apt-get install libgoogle-glog-dev libgflags-dev libeigen3-dev
+```
+
+For compiling with basic options enabled:
+```
+./autogen.sh
+./configure
+make
+```
+
+To specify the location of your Eigen header repository, do:
+```
+./configure --with-eigen3-include=/path/to/eigen3
+make
+```
+
+In order to install in a repository of your choice, for instance your home, do:
+```
+./configure --prefix=/home/username
+make
+make install
+```
+The installed files will be found in /home/username/include and /home/username/lib
+
+All available options to configure can be listed with:
+```
+./configure --help
+```
 
 2. Quick start
 3. Library structures and API
@@ -20,6 +56,7 @@ The library exposes a set of simple structures to the user. Below, the function 
   5. Using a custom progress function
   6. Using a user-defined gradient function
   7. Defining a custom algorithm based on libcmaes primitives
+  8. Compiling and running BBOB'2013 benchmark
 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
   2. [[experiments with CMA-ES and neural networks]]
