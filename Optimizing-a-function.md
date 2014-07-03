@@ -69,7 +69,14 @@ The following error codes are available, as defined in [CMAStopCriteria](http://
     MAXITER = 9,
     FTARGET = 10 // success 
 
-
+#### Solution and expected distance to the minimum (EDM)
+The best solution is obtained as Candidate object:
+```
+Candidate bcand = cmasols.best_candidate();
+double fmin = bcand.get_fvalue(); // min objective function value the optimizer converged to
+const double* x = bcand.get_x(); // vector of objective function parameters at minimum.
+double edm = cmasols.edm(); // expected distance to the minimum.
+```
 
 ```C++
 #include "cmaes.h"
