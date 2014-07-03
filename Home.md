@@ -4,7 +4,7 @@ objective function, parameters, hyper-parameters.
 
 1. Building and installing libcmaes
 2. Quick start
-3. Library structures
+3. Library structures and API
 4. Using libcmaes 
   1. Optimizing a function
   2. Visualizing optimization results and convergence
