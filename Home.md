@@ -15,7 +15,7 @@ Algorithms and restart strategies can be all combined, thus yielding nine flavor
 #### 1. Building and installing libcmaes
 
 Supported platforms at this time:
-- Linux all flavors
+- Linux, all flavors
 - Max OSX with gcc and macports
 
 Requirements and dependencies:
