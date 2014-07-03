@@ -49,6 +49,15 @@ All available options to configure can be listed with:
 ./configure --help
 ```
 
+To check that everything is fine, if gtest is available:
+```
+make check
+```
+Otherwise, a quick check can be run with:
+```
+./tests/test_functions --all
+```
+
 #### 2. Quick start
 Below is a simple typical example, available from examples/sample-code.cc
 
@@ -116,6 +125,7 @@ http://beniz.github.io/libcmaes/doc/html/index.html
   6. [[Using a user-defined gradient function]]
   7. [[Defining a custom algorithm based on libcmaes primitives]]
   8. [[Compiling and running BBOB'2013 benchmark]]
+  9. [[Practical hints]]
 
 #### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
