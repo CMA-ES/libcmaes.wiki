@@ -14,6 +14,10 @@ Algorithms and restart strategies can be all combined, thus yielding nine flavor
 
 #### 1. Building and installing libcmaes
 
+Supported platforms at this time:
+- Linux all flavors
+- Max OSX with gcc and macports
+
 Requirements and dependencies:
 - gcc 4.7 or higher (mandatory)
 - [eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) for all matrix operations (mandatory);
