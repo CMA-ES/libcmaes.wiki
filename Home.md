@@ -27,6 +27,7 @@ git clone https://github.com/beniz/libcmaes.git
 ./configure
 make
 ```
+**IMPORTANT: clang has a bug that prevents it from compiling libcmaes, see [#19](https://github.com/beniz/libcmaes/issues/19)**
 
 To specify the location of your Eigen header repository, do:
 ```
@@ -40,7 +41,7 @@ In order to install in a repository of your choice, for instance your home, do:
 make
 make install
 ```
-The installed files will be found in /home/username/include and /home/username/lib
+The installed files will be found in /home/username/include/libcmaes and /home/username/lib
 
 All available options to configure can be listed with:
 ```
@@ -76,6 +77,15 @@ int main(int argc, char *argv[])
   std::cout << "optimization took " << cmasols._elapsed_time / 1000.0 << " seconds\n";
   return cmasols._run_status;
 }
+```
+
+The code snippet above compiles with
+```
+g++ -fopenmp -std=gnu++11 -I/path/to/eigen3/ -I/path/to/include/libcmaes -L/path/to/lib -o sample_code sample-code.cc -lcmaes
+```
+where /path/to refers to the possibly different path to eigen3 headers, libcmaes headers and lib. If you've installed in your home:
+```
+g++ -fopenmp -std=gnu++11 -I/path/to/eigen3/ -I/home/username/include/libcmaes -L/home/username/lib -o sample_code sample-code.cc -lcmaes
 ```
 
 #### 3. Library structures and API
