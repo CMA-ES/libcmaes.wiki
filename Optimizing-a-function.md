@@ -53,7 +53,22 @@ This yields a CMASolutions object that allows to check on the optimization final
 One of the main element to first check is the final status of the optimization process. 
 
 #### Error codes
-The following error codes are available, as defined in [CMAStopCriteria]():
+The following error codes are available, as defined in [CMAStopCriteria](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAStopCriteria.html):
+
+    CONT = 0,
+    AUTOMAXITER = 7,
+    TOLHISTFUN = 1, // convergence                                                                              
+    EQUALFUNVALS = 5, // partial success, user error                                                            
+    TOLX = 2, // partial success                                                                                
+    TOLUPSIGMA = -13,
+    STAGNATION = 6, // partial success                                                                          
+    CONDITIONCOV = -15, // error, user action needed                                                            
+    NOEFFECTAXIS = 3, // partial success                                                                        
+    NOEFFECTCOOR = 4, // partial success                                                                        
+    MAXFEVALS = 8,
+    MAXITER = 9,
+    FTARGET = 10 // success 
+
 
 
 ```C++
