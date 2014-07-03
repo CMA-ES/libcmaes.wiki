@@ -18,15 +18,29 @@ FitFunc fsphere = [](const double *x, const int N)
 ```
 where x is the vector of parameters to the objective function, and N its dimension. Therefore N is the dimensionality of the problem (see [[Practical-hints]] on how to deal with large parameter spaces).
 
+Next comes the instanciation of the CMAParameters object:
+
 ```C++
-int main(int argc, char *argv[])
-{
-  int dim = 10; // problem dimensions.                                                                    
-  //int lambda = 100; // offsprings at each generation.
-  //CMAParameters cmaparams(dim,lambda);
-  CMAParameters<> cmaparams(dim);
-  //cmaparams._algo = BIPOP_CMAES;                                                                        
-  CMASolutions cmasols = cmaes<>(fsphere,cmaparams);
+int dim = 10; // problem dimensions.                                                                    
+double sigma = 0.1; // initial step-size, i.e. estimated initial parameter error.
+std::vector<double> x0(dim,10.0); // initialize x0 as 10.0 in all 10 dimensions
+CMAParameters<> cmaparams(dim,&x0.front(),sigma); // &x0.front() allows to turn the vector into a double*
+cmaparams._algo = aCMAES;  // select active CMA-ES as algorithm (default is CMA-ES).
+```
+The full API of the CMAParameters object has more abilities such as control of tolerance, function evaluation budget, number of offsprings per generation etc... For instance:
+```
+cmaparams.set_max_fevals(10000); // limits the number of function evaluations to 10000
+cmaparams.set_max_iter(100000); // limits the number of iterations of the algorithms to 1000000
+cmaparams.set_ftarget(1e-8); // stops the optimization whenever the objective function values gets below 1e-8
+```
+See [CMAParameters API](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAParameters.html) for more details.
+
+Run the optimizer:
+```C++                                                                  
+CMASolutions cmasols = cmaes<>(fsphere,cmaparams);
+```
+
+```C++
   std::cout << "best solution: " << cmasols << std::endl;
   std::cout << "optimization took " << cmasols._elapsed_time / 1000.0 << " seconds\n";
   return cmasols._run_status;
