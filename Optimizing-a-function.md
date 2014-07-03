@@ -1,12 +1,12 @@
-To find the minimum of an objective function is a four steps process: define an objective function, a CMAParameters object that contains input details to the algorithm, call on the optimizer, and finally get a CMASolutions object that contains the optimization results.
+To find the minimum of an objective function is a four steps process: 
+- define an objective function, 
+- define a CMAParameters object that contains input details to the algorithm, 
+- call on the optimizer,
+- finally get a CMASolutions object that contains the optimization results.
 
-```C++
-#include "cmaes.h"
-#include <iostream>
-using namespace libcmaes;
-```
+These three steps are reviewed below.
 
-A function is defined as a of type FitFunc:
+An objective function is defined as a of type FitFunc:
 ```C++
 FitFunc fsphere = [](const double *x, const int N)
 {
@@ -16,6 +16,7 @@ FitFunc fsphere = [](const double *x, const int N)
   return val;
 };
 ```
+where x is the vector of parameters to the objective function, and N its dimension. Therefore N is the dimensionality of the problem (see [[Practical-hints]] on how to deal with large parameter spaces).
 
 ```C++
 int main(int argc, char *argv[])
@@ -30,4 +31,10 @@ int main(int argc, char *argv[])
   std::cout << "optimization took " << cmasols._elapsed_time / 1000.0 << " seconds\n";
   return cmasols._run_status;
 }
+```
+
+```C++
+#include "cmaes.h"
+#include <iostream>
+using namespace libcmaes;
 ```
