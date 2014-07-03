@@ -7,5 +7,8 @@ See https://www.lri.fr/~hansen/cmaes_inmatlab.html#practical for another set of 
 #### Choosing the initial step-size sigma and initial starting point x0
 the optimum that is looked after should better not be far away from the interval [x0 - sigma0, x0 + sigma0] in each dimension, where distance is defined by sigma0.
 
+#### How to best choose among algorithms and restart strategies
+TODO
+
 #### Dealing with large parameter spaces
 TODO
