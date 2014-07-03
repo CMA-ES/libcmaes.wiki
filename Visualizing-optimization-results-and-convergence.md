@@ -23,3 +23,17 @@ Explanations:
 - bottom right: convergence of error covariance matrix.
 
 #### Generating data from external code
+From external code using libcmaes, it is easy to generate the data for a similar visualization:
+````
+int dim = 10; // problem dimensions.                                                                    
+double sigma = 0.1; // initial step-size, i.e. estimated initial parameter error
+std::vector<double> x0(dim,10.0); // initialize x0 as 10.0 in all 10 dimensions
+CMAParameters<> cmaparams(dim,&x0.front(),sigma); // &x0.front() allows to turn the vector into a double*
+cmaparams._fplot = "youroutput.dat"
+````
+This will generate the youroutput.dat file and fill it out in the repository your program is launched from. 
+Then call:
+```
+python cma_multiplt.py youroutput.dat
+```
+to generate the visuals.
