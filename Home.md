@@ -1,8 +1,15 @@
 Welcome to the libcmaes documentation
 
-objective function, parameters, hyper-parameters.
+libcmaes is a multithreaded C++11 library for high performance blackbox stochastic optimization using the CMA-ES algorithm for Covariance Matrix Adaptation Evolution Strategy.
+
+It is especially useful and efficient for finding minimums and maximums of possibly complex, non-separable, non-derivable functions.
+
+The library exposes a set of simple structures to the user. Below, the function to be optimized is refered to as the objective function, whose parameters define the state-space into which the search for solution takes place. The hyper-parameters are the set of parameters that govern the CMA-ES algorithm: some have their value determined automatically, and others can be overridden by the user.
 
 1. Building and installing libcmaes
+
+
+
 2. Quick start
 3. Library structures and API
 4. Using libcmaes 
