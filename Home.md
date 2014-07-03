@@ -94,9 +94,9 @@ The library uses object-oriented [policy-based design](https://en.wikipedia.org/
 
 The main structures are:
 * the FitFunc object that captures the objective function to be optimized
-* the CMAParameter object that captures hyper-parameters and inputs to the optimizer, i.e. offprings per iteration, initial step-size, initial search point in parameter space
-* the ESOptimizer object from which the optimizer algorithm runs; this object is abstracted away for simple usage and thus remains optional and unseen in most applications
-* the CMASolution object that captures all outputs of optimization, from running status and error code, to actual best solution in parameter space, best objective function value, ...
+* the [CMAParameter](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAParameters.html) object that captures hyper-parameters and inputs to the optimizer, i.e. offprings per iteration, initial step-size, initial search point in parameter space
+* the [ESOptimizer](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1ESOptimizer.html) object from which the optimizer algorithm runs; this object is abstracted away for simple usage and thus remains optional and unseen in most applications
+* the [CMASolution](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMASolutions.html) object that captures all outputs of optimization, from running status and error code, to actual best solution in parameter space, best objective function value, ...
 
 The library comes with an integrated documentation of the API at code level. The documentation can be generated from the main repository as follows:
 ```
