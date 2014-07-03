@@ -20,11 +20,22 @@ std::vector<double> x0(dim,1.0); // beware that x0 is within bounds.
 Pay careful attention that the starting point x0 lies within bounds.
 
 #### Creation of the genotype transform
+```
+GenoPheno<pwqBoundStrategy> gp(lbounds,ubounds,dim); // genotype / phenotype transform associated to bounds. 
+```
+The object gp builds and stores special transforms in order to guarantee that optimization remains within bounds.
 
 #### Parameter settings
+Now build the object that holds all hyper-parameters, pass it the [GenoPheno]() object and prepare for optimization to run:
+```
+CMAParameters<GenoPheno<pwqBoundStrategy>> cmaparams(dim,&x0.front(),sigma,-1,0,gp); // -1 for automatically \
+```
 
 #### Running the optimization
-
+Simple call:
+```
+CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy>>(fsphere,cmaparams);
+```
 
 #### Full example
 The following example is available in examples/sample-code-bounds.cc
