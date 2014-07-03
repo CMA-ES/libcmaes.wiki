@@ -22,6 +22,7 @@ sudo apt-get install libgoogle-glog-dev libgflags-dev libeigen3-dev
 
 For compiling with basic options enabled:
 ```
+git clone https://github.com/beniz/libcmaes.git
 ./autogen.sh
 ./configure
 make
