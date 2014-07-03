@@ -13,6 +13,6 @@ objective function, parameters, hyper-parameters.
   5. Using a custom progress function
   6. Using a user-defined gradient function
   7. Defining a custom algorithm based on libcmaes primitives
-
-* [[using CMA-ES in CERN's ROOT]]
-* [[experiments with CMA-ES and neural networks]]
+5. Applications
+  1. [[using CMA-ES in CERN's ROOT]]
+  2. [[experiments with CMA-ES and neural networks]]
