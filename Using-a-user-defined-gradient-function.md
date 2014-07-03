@@ -42,3 +42,5 @@ int main(int argc, char *argv[])
   return cmasols._run_status;
 }
 ```
+
+In summary, injection of the gradient is as easy as the definition of the GradFunc function above, and its passing as parameter to the cmaes<> call.
