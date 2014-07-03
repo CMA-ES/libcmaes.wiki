@@ -6,7 +6,7 @@ It is especially useful and efficient for finding minimums and maximums of possi
 
 The library exposes a set of simple structures to the user. Below, the function to be optimized is refered to as the objective function, whose parameters define the state-space into which the search for solution takes place. The hyper-parameters are the set of parameters that govern the CMA-ES algorithm: some have their value determined automatically, and others can be overridden by the user.
 
-1. Building and installing libcmaes
+#### 1. Building and installing libcmaes
 
 Dependencies:
 
@@ -46,9 +46,9 @@ All available options to configure can be listed with:
 ./configure --help
 ```
 
-2. Quick start
-3. Library structures and API
-4. Using libcmaes 
+#### 2. Quick start
+#### 3. Library structures and API
+#### 4. Using libcmaes 
   1. Optimizing a function
   2. Visualizing optimization results and convergence
   3. Defining and using bounds on parameters
@@ -57,6 +57,6 @@ All available options to configure can be listed with:
   6. Using a user-defined gradient function
   7. Defining a custom algorithm based on libcmaes primitives
   8. Compiling and running BBOB'2013 benchmark
-5. Applications
+#### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
   2. [[experiments with CMA-ES and neural networks]]
