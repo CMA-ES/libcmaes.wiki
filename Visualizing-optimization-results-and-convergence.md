@@ -15,3 +15,11 @@ python cma_multiplt.py rosen10D.dat
 
 You should get a picture very similar to the one below:
 ![Rosenbrock 10-D](http://beniz.github.io/libcmaes/images/rosen10D.png)
+
+Explanations:
+- top left: fmin and sigma in internal parameter space;
+- top right: the function parameter values, converging to their final values;
+- bottom left: convergence of eigenvalues;
+- bottom right: convergence of error covariance matrix.
+
+#### Generating data from external code
