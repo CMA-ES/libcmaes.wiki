@@ -11,7 +11,24 @@ These transforms have a variety of usages, that can be combined:
 These usages can all be achieved through the generic genotype / phenotype transformation scheme built in libcmaes.
 
 #### Achieving similar parameter sensitivity through linear scaling
+The library has a built-in linear scaling scheme that can in many applications improve results significantly.
 
+There are two ways to use this scaling:
+- when the parameter space is bounded with known bounds, the scaling can then be automatically determined by the library:
+```C++
+int dim = 10; // problem dimensions.                                                                          
+std::vector<double> x0(dim,1.0);
+double sigma = 0.1;
+double lbounds[dim],ubounds[dim]; // arrays for lower and upper parameter bounds, respectively                
+for (int i=0;i<dim;i++)
+  {
+    lbounds[i] = -2.0;
+    ubounds[i] = 2.0;
+  }
+GenoPheno<pwqBoundStrategy,linScalingStrategy> gp(lbounds,ubounds,dim);
+CMAParameters<GenoPheno<pwqBoundStrategy,linScalingStrategy>> cmaparams(dim,&x0.front(),sigma,-1,0,gp);
+CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy,linScalingStrategy>>(fsphere,cmaparams);
+```
 #### Applying custom transforms
 It is rather straightforward to define custom transforms. The following code is available in examples/sample-code-genopheno.cc and demonstrates how to use a simple bijective transform:
 
