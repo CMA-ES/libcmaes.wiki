@@ -4,7 +4,7 @@ This is typically useful to craft new restart strategies, or specialized optimiz
 
 The code below is available from examples/sample-code-ask-tell.cc and demonstrates how to override the default optimization strategy class.
 
-Since the library is fully object oriented, a user custom space can be easily created by inheriting the default [CMAStrategy]() class, overloading and customizing functions and classes at will:
+Since the library is fully object oriented, a user custom space can be easily created by inheriting the default [CMAStrategy](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAStrategy.html) class, overloading and customizing functions and classes at will:
 
 ```C++
 #include "cmaes.h"
