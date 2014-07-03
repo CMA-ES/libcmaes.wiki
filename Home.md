@@ -1,4 +1,4 @@
-Welcome to the libcmaes documentation
+### Welcome to the libcmaes documentation
 
 libcmaes is a multithreaded C++11 library for high performance blackbox stochastic optimization using the CMA-ES algorithm for Covariance Matrix Adaptation Evolution Strategy.
 
