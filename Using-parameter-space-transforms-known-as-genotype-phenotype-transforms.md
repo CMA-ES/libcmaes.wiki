@@ -13,7 +13,7 @@ These usages can all be achieved through the generic genotype / phenotype transf
 #### Achieving similar parameter sensitivity through linear scaling
 The library has a built-in linear scaling scheme that can in many applications improve results significantly.
 
-There are two ways to use this scaling:
+There are three cases to consider for using this scaling:
 - when the parameter space is bounded with known bounds, the scaling can then be automatically determined by the library:
 ```C++
 int dim = 10; // problem dimensions.                                                                          
@@ -29,6 +29,26 @@ GenoPheno<pwqBoundStrategy,linScalingStrategy> gp(lbounds,ubounds,dim);
 CMAParameters<GenoPheno<pwqBoundStrategy,linScalingStrategy>> cmaparams(dim,&x0.front(),sigma,-1,0,gp);
 CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy,linScalingStrategy>>(fsphere,cmaparams);
 ```
+
+- when the parameter space (or most of it) is unbounded, but that a scaling vector is known. This typically happens when the initial estimated error sigmai of each parameter i is known, and therefore the scaling vector is given by:
+```
+dVec scaling(dim);
+for (int i=0;i<dim;i++)
+  scaling[i]=1.0/sigmai;
+```
+In this case, the GenoPheno object can be built in this way:
+```C++
+dVec shift = dVec::Zero(dim);
+GenoPheno<NoBoundStrategy,linScalingStrategy> gp(scaling,shift);
+```
+
+- when the parameter space is bounded and the scaling vector can be determined in advance:
+```C++
+dVec shift = dVec::Zero(dim);
+GenoPheno<NoBoundStrategy,linScalingStrategy> gp(scaling,shift,lbounds,ubounds);
+```
+where lbounds and ubounds are arrays of double that contain the lower and upper bounds respectively.
+
 #### Applying custom transforms
 It is rather straightforward to define custom transforms. The following code is available in examples/sample-code-genopheno.cc and demonstrates how to use a simple bijective transform:
 
