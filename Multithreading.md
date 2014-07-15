@@ -16,6 +16,16 @@ cmaparams.set_mt_feval(false); // deactivates the multithreaded evaluation of ob
 
 * wrap the relevant section of the objective function code with protective mutexes;
 * wrap the whole objective function with protective mutexes, here is an example:
+```C++
+#include <mutex>
 
+FitFunc ff = [&](const double *x, const int N)
+{
+  std::lock_guard<std::mutex> lck(fmtx);
+  double fval = (*fitnessfunction)(x);
+  return fval;
+};
+```
+where fitnessfunction() is the true objective function and ff is a wrapper around it, with a local protective mutex.
 
 
