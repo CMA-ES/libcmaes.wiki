@@ -136,6 +136,7 @@ http://beniz.github.io/libcmaes/doc/html/index.html
   7. [[Defining a custom algorithm based on libcmaes primitives]]
   8. [[Compiling and running BBOB'2013 benchmark]]
   9. [[Practical hints]]
+  10. [[Multithreading]]
 
 #### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
