@@ -6,7 +6,13 @@ Libcmaes automatically scales the number of threads according to the running pla
 VERY IMPORTANT: 2. requires that the objective function is designed so that it is thread-safe. Correct behavior cannot be certified otherwise, unless you either:
 
 * tell the library to deactivate the parallel evaluation of the objective function:
-
+```C++
+int dim = 10; // problem dimensions.                                                                    
+double sigma = 0.1; // initial step-size, i.e. estimated initial parameter error.
+std::vector<double> x0(dim,10.0); // initialize x0 as 10.0 in all 10 dimensions
+CMAParameters<> cmaparams(dim,&x0.front(),sigma); // &x0.front() allows to turn the vector into a double*
+cmaparams.set_mt_feval(false); // deactivates the multithreaded evaluation of objective function
+```
 
 * wrap the relevant section of the objective function code with protective mutexes;
 * wrap the whole objective function with protective mutexes, here is an example:
