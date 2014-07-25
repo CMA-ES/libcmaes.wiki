@@ -28,7 +28,7 @@ Supported platforms at this time:
 
 
 ```
-sudo apt-get install libgoogle-glog-dev libgflags-dev libeigen3-dev
+sudo apt-get install autoconf automake libtool libgoogle-glog-dev libgflags-dev libeigen3-dev
 ```
 
 For compiling with basic options enabled:
