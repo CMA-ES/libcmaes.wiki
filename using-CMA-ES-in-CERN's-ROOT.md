@@ -17,7 +17,9 @@ Proceed with the following steps:
 * get and install libcmaes into your home repository (or globally on your system, remove the --prefix option to the configure script below):
 ```
 git clone https://github.com/beniz/libcmaes.git
+cd libcmaes
 git branch minos
+./autogen.sh
 ./configure --prefix=/home/yourusername
 make
 make install
