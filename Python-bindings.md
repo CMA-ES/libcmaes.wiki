@@ -5,6 +5,10 @@ To build the Python bindings and use libcmaes from Python code:
 ```
 sudo apt-get install libboost-python-dev
 ```
+- the python bindings are yet not part of the production code, so move to the correct branch:
+```
+git checkout python
+```
 - build the libcmaes with support for Python bindings:
 ```
 ./configure --enable-python --with-prefix=/home/yourusername
