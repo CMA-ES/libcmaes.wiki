@@ -60,6 +60,7 @@ make
 ```
 Test your bindings:
 ```
+cd python
 export DYLD_LIBRARY_PATH=../src/.libs
 /opt/local/bin/python ptest_bounds.py
 ```
