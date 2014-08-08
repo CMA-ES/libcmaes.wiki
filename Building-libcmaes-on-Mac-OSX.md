@@ -1,6 +1,6 @@
 ### Building libcmaes
 
-Instructions for compiling on OSX Maverick (10.9) [untested on other versions]
+Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well:
 
 * install macports and export PATH:
 ````
@@ -18,7 +18,7 @@ sudo port install eigen3
 ````
 * install gflags from macports:
 ````
-sudo port install gflags
+sudo port install gflags +gcc48
 ````
 * get libcmaes from github:
 ````
