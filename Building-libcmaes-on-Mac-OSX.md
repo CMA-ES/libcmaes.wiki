@@ -40,7 +40,20 @@ make
 should return results of a run on fsphere in 2-D.
 
 ### Building the library with Python bindings
-
+Python bindings are yet not part of the production code, so switch to the dedicated branch:
 ```
-./configure CC=/opt/local/bin/gcc CXX=/opt/local/bin/g++ --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS=-lstdc++ -I/opt/local/include -I/Users/benazera/include -O4 -I/opt/local/include/ LDADD=-lgflags LDFLAGS=-L/opt/local/lib -L/Users/benazera/lib BOOST_LDFLAGS=-L/opt/local/lib --enable-python
+git checkout python
+```
+The bindings have dependencies on:
+- boost-python
+- numpy
+Install both as needed:
+```
+sudo port install boost +gcc48
+sudo port install py-numy
+```
+Configure and build:
+```
+./autogen.sh
+./configure CC=/opt/local/bin/gcc CXX=/opt/local/bin/g++ --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS="-lstdc++ -I/opt/local/include -O4 -I/opt/local/include/" LDADD=-lgflags LDFLAGS="-L/opt/local/lib" BOOST_LDFLAGS=-L/opt/local/lib --enable-python
 ```
