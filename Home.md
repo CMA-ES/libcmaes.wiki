@@ -139,6 +139,7 @@ http://beniz.github.io/libcmaes/doc/html/index.html
   8. [[Compiling and running BBOB'2013 benchmark]]
   9. [[Practical hints]]
   10. [[Multithreading]]
+  11. [[Python bindings]]
 
 #### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
