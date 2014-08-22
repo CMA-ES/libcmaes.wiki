@@ -27,7 +27,9 @@ make install
 
 * get ROOT6 from https://github.com/beniz/root/tree/cmaes4root_master, configure & compile it (this will take a while) (2):
 ````
-git clone https://github.com/beniz/root/tree/cmaes4root_master
+git clone https://github.com/beniz/root.git cmaes4root
+cd cmaes4root
+git checkout cmaes4root_master
 cd root
 ./configure --enable-minuit2 --build=debug --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
 make
