@@ -99,5 +99,28 @@ Options below are not activated by default:
 * 'lscaling': automatic linear scaling of parameters with auto-selection of step-size sigma, usually recommended if results are not satisfactory
 * 'mt_feval': allows for parallel calls of the objective function, faster but the objective function is required to be thread-safe.
 
+### Using CMA-ES from RooFit
+libcmaes support within ROOT extends to RooFit without effort.
+
+From Roofit, it is enough to set the Minimizer with
+```C++
+
+```
+and from PyROOT for example
+```Python
+RooFit.Minimizer("cmaes","acmaes")
+```
+
+For setting CMA-ES custom options, such as 'sigma', 'lambda' or 'lscaling', it is enough to set the options as explained in the non RooFit case:
+```C++
+ROOT::Math::IOptions &opts = ROOT::Math::MinimizerOptions::Default(fitter);
+opts.SetIntValue("lambda",100);
+```
+and from PyRoot
+```Python
+opt = ROOT.Math.MinimizerOptions.Default("cmaes")
+opt.SetIntValue("lambda",100)
+```
+
 (1) more convenient ways will be provided.
 (2) we recommend building support for both Minuit2 (i.e. for comparison to CMA-ES) and debug. 
