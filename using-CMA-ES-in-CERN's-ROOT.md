@@ -96,7 +96,8 @@ Options below are not activated by default:
 * 'restarts': maximum number of restarts, only applies to ipop, bipop, aipop, abipop, sepipop and sepbipop
 * 'ftarget': the objective function target that stops optimization when reached, useful when the final value is known, e.g. 0
 * 'fplot': output file in libcmaes format for later plotting of eigenvalues and state convergence, mostly for debug purposes
-* 'lscaling': automatic linear scaling of parameters with auto-selection of step-size sigma, usually recommended if results are not satisfactory.
+* 'lscaling': automatic linear scaling of parameters with auto-selection of step-size sigma, usually recommended if results are not satisfactory
+* 'mt_feval': allows for parallel calls of the objective function, faster but the objective function is required to be thread-safe.
 
 (1) more convenient ways will be provided.
 (2) we recommend building support for both Minuit2 (i.e. for comparison to CMA-ES) and debug. 
