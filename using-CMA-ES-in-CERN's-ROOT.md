@@ -31,7 +31,7 @@ git clone https://github.com/beniz/root.git cmaes4root
 cd cmaes4root
 git checkout cmaes4root_master
 cd root
-./configure --enable-minuit2 --build=debug --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
+./configure --enable-minuit2 --enable-roofit --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
 make
 ````
 use make -jx where x is the number of cores on your system in order to minimize the building time.
