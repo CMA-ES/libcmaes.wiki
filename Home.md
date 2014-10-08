@@ -140,6 +140,7 @@ http://beniz.github.io/libcmaes/doc/html/index.html
   9. [[Practical hints]]
   10. [[Multithreading]]
   11. [[Python bindings]]
+  12. [[Using Surrogates for expensive objective functions]]
 
 #### 5. Applications
   1. [[using CMA-ES in CERN's ROOT]]
