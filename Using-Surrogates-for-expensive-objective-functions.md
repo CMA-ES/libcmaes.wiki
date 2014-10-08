@@ -14,6 +14,7 @@ There's a ready to use / copy implementation of an effective surrogate strategy 
 ```
 ./examples/sample_code_surrogate_rsvm --help
 ```
+The source code is in examples/surrogates/sample-code-surrogate-rsvm.cc.
 The code derives the ACMSurrogateStrategy class and binds it to the ranking SVM implementation from rankingsvm.hpp
 
 You can first try to reproduce the results below:
@@ -63,6 +64,17 @@ To reproduce:
 ./examples/sample_code_surrogate_rsvm -fname elli -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat
 python tests/cma_multiplt_surr.py surr.dat
 ```
+
+The next step is to replace the existing test functions with your own objective function and to first test how well the surrogate will be for this function. To do this, first run in test mode, i.e. with no exploitation of the model:
+```
+/examples/sample_code_surrogate_rsvm --no_exploit
+```
+or with the API:
+```C++
+optim.set_exploit(true)
+```
+This test mode trains the surrogate at every step of the optimization algorithm and reports on its error on each new set of points obtained from the true objective function. If your objective function is very expensive, you may just let it run for a few steps and / or test how well the ranking SVM does by sampling points from within your full function domain and running SVM on it. For applying the later, see the examples/surrogates/test-rsvm.cc file.
+
 #### Using an external / custom machine learning algorithm
 
 #### Defining new strategies for surrogate training & exploitation
