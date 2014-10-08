@@ -76,5 +76,12 @@ optim.set_exploit(true)
 This test mode trains the surrogate at every step of the optimization algorithm and reports on its error on each new set of points obtained from the true objective function. If your objective function is very expensive, you may just let it run for a few steps and / or test how well the ranking SVM does by sampling points from within your full function domain and running SVM on it. For applying the later, see the examples/surrogates/test-rsvm.cc file.
 
 #### Using an external / custom machine learning algorithm
+Using an external machine learning algorithm as surrogate requires a high-level understanding of the strategy framework within libcmaes.
+
+A surrogate strategy derives from an optimization strategy, and add two new functions to it: train() and predict().
+
+To use any machine learning algorithm as surrogate requires deriving one of the surrogate strategies, and filling up both train() and predict() functions. See examples/surrogates/sample-code-surrogate-rsvm.cc for an example that uses ranking SVM.
 
 #### Defining new strategies for surrogate training & exploitation
+
+New strategies can be implemented by deriving one of the existing surrogate strategies. See src/surrogatestrategy.h and src/surrogatestrategy.cc for working examples.
