@@ -10,7 +10,59 @@ Libcmaes supports surrogates and provide an easy way of setting them up. In libc
 This means that for non-expert users, it is rather straightforward to use surrogate in order to optimize expensive objective functions.
 
 #### Quick start
+There's a ready to use / copy implementation of an effective surrogate strategy with ranking SVM available from the lib:
+```
+./examples/sample_code_surrogate_rsvm --help
+```
+The code derives the ACMSurrogateStrategy class and binds it to the ranking SVM implementation from rankingsvm.hpp
 
+You can first try to reproduce the results below:
+- Fsphere no exploitation
+![fsphere_surr_noexploit](https://cloud.githubusercontent.com/assets/3530657/4544266/beaffe8c-4e31-11e4-84fd-17ea004711e5.png)
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname fsphere -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat --no_exploit
+python tests/cma_multiplt_surr.py surr.dat
+```
+- Fsphere with surrogate exploitation
+![fsphere_surr](https://cloud.githubusercontent.com/assets/3530657/4544224/77c75916-4e31-11e4-91d7-889cfd6d6018.png)
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname fsphere -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat
+python tests/cma_multiplt_surr.py surr.dat
+```
+
+- Rosenbrock no exploitation
+![rosenbrock_surr_noexploit](https://cloud.githubusercontent.com/assets/3530657/4544397/d0f54f2e-4e32-11e4-85bd-6c48c7b76603.png)
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname rosenbrock -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat --no_exploit
+python tests/cma_multiplt_surr.py surr.dat
+```
+
+- Rosenbrock with surrogate exploitation
+![rosenbrock_surr](https://cloud.githubusercontent.com/assets/3530657/4544405/df681906-4e32-11e4-8e30-55ffebc42f27.png)
+
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname rosenbrock -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat
+python tests/cma_multiplt_surr.py surr.dat
+```
+- Elli no exploitation
+![elli_surr_noexploit](https://cloud.githubusercontent.com/assets/3530657/4544509/dc5c2030-4e33-11e4-9ae6-284efbf42d34.png)
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname elli -ftarget 1e-10 -sigma0 2 -x0 2 -dim 10 -fplot surr.dat --no_exploit
+python tests/cma_multiplt_surr.py surr.dat
+```
+
+- Elli with surrogate exploitation
+![elli_surr](https://cloud.githubusercontent.com/assets/3530657/4544515/e572b1c0-4e33-11e4-8adf-e449134938c8.png)
+To reproduce:
+```
+./examples/sample_code_surrogate_rsvm -fname elli -ftarget 1e-10 -sigma0 0.5 -x0 2 -dim 10 -fplot surr.dat
+python tests/cma_multiplt_surr.py surr.dat
+```
 #### Using an external / custom machine learning algorithm
 
 #### Defining new strategies for surrogate training & exploitation
