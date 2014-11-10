@@ -31,9 +31,23 @@ git clone https://github.com/beniz/root.git cmaes4root
 cd cmaes4root
 git checkout cmaes4root_master
 cd root
+```
+
+#### Build with autoconf (configure) ####
+```
 ./configure --enable-minuit2 --enable-roofit --enable-python --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
 make
 ````
+use make -jx where x is the number of cores on your system in order to minimize the building time.
+
+#### Build with cmake ####
+```
+export PKG_CONFIG_PATH=/home/yourusername/lib/pkgconfig
+mkdir mybuild
+cd mybuild
+cmake ..
+make
+```
 use make -jx where x is the number of cores on your system in order to minimize the building time.
 
 ### Running an example with CMA-ES
