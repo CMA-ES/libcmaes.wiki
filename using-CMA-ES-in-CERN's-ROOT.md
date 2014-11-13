@@ -18,7 +18,7 @@ Proceed with the following steps:
 ```
 git clone https://github.com/beniz/libcmaes.git
 cd libcmaes
-git checkout minos
+git checkout dev
 ./autogen.sh
 ./configure --prefix=/home/yourusername
 make
