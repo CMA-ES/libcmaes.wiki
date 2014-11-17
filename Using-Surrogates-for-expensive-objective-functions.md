@@ -10,12 +10,7 @@ Libcmaes supports surrogates and provide an easy way of setting them up. In libc
 This means that for non-expert users, it is rather straightforward to use surrogate in order to optimize expensive objective functions.
 
 #### Quick start
-At this time, surrogate support is available from side branch 'surrogates'. In order to switch to the correct branch do:
-```
-git checkout surrogates
-./autogen.sh
-make
-```
+Compile the libcmaes normally.
 
 There's a ready to use / copy implementation of an effective surrogate strategy with ranking SVM available from the lib:
 ```
