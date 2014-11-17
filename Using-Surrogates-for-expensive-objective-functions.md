@@ -82,7 +82,13 @@ Using an external machine learning algorithm as surrogate requires a high-level 
 
 A surrogate strategy derives from an optimization strategy, and add two new functions to it: train() and predict().
 
-To use any machine learning algorithm as surrogate requires deriving one of the surrogate strategies, and filling up both train() and predict() functions. See examples/surrogates/sample-code-surrogate-rsvm.cc for an example that uses ranking SVM.
+To use any machine learning algorithm as surrogate requires deriving one of the surrogate strategies, and filling up both train() and predict() functions. 
+
+* C++
+See [src/surrogates/rsvm_surr_strategy.hpp](https://github.com/beniz/libcmaes/blob/dev/src/surrogates/rsvm_surr_strategy.hpp) and [examples/surrogates/sample-code-surrogate-rsvm.cc](https://github.com/beniz/libcmaes/blob/dev/examples/surrogates/sample-code-surrogate-rsvm.cc) for an example that uses ranking SVM.
+
+* Python
+For an example of Python bindings for surrogates using Scikit-learn regressors, see [python/surrptest.py](https://github.com/beniz/libcmaes/blob/dev/python/surrptest.py). This is simpler than using straight C++ for testing new surrogates. Do not forget that it requires compiling the Python bindings.
 
 #### Defining new strategies for surrogate training & exploitation
 
