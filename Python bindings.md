@@ -3,7 +3,7 @@ These are instruction for building the Python bindings and running Python code o
 To build the Python bindings and use libcmaes from Python code:
 - install 'boost-python', on Debian/Ubuntu systems:
 ```
-sudo apt-get install libboost-python-dev
+sudo apt-get install libboost-python-dev python-numpy
 ```
 
 - build the libcmaes with support for Python bindings:
