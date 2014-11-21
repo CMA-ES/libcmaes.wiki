@@ -38,6 +38,7 @@ make
 use make -jx where x is the number of cores on your system in order to minimize the building time.
 
 #### Build with cmake ####
+If you have pkg-config and libcmaes installed:
 ```
 export PKG_CONFIG_PATH=/home/yourusername/lib/pkgconfig
 mkdir mybuild
@@ -45,6 +46,13 @@ cd mybuild
 cmake ..
 make
 ```
+otherwise:
+````
+mkdir mybuild
+cd mybuild
+cmake ../ -DLIBCMAES_INCLUDE_DIR="/path/to/libcmaes/src;/path/to/libcmaes/;/path/to/eigen3" -DLIBCMAES_LIBRARIES="/path/to/libcmaes/src/.libs"
+make
+````
 use make -jx where x is the number of cores on your system in order to minimize the building time.
 
 ### Running an example with CMA-ES
