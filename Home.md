@@ -6,7 +6,7 @@ It is especially useful and efficient for finding minimums and maximums of possi
 
 The library exposes a set of simple structures to the user. Below, the function to be optimized is refered to as the objective function, whose parameters define the state-space into which the search for solution takes place. The hyper-parameters are the set of parameters that govern the CMA-ES algorithm: some have their value determined automatically, and others can be overridden by the user.
 
-Available algorithms: CMA-ES, active CMA-ES, separable CMA-ES
+Available algorithms: CMA-ES, active CMA-ES, separable CMA-ES (linear time), VD-CMA-ES (linear time)
 
 Available restart strategies: none, IPOP-CMA-ES, BIPOP-CMA-ES
 
