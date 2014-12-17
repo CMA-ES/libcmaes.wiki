@@ -50,7 +50,7 @@ The bindings have dependencies on:
 Install both as needed:
 ```
 sudo port install boost +gcc48
-sudo port install py-numy
+sudo port install py-numpy
 ```
 Configure and build:
 ```
