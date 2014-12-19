@@ -6,7 +6,7 @@ Libcmaes automatically scales the number of threads according to the running pla
 int dim = 10; // problem dimensions.                                                                    
 double sigma = 0.1; // initial step-size, i.e. estimated initial parameter error.
 std::vector<double> x0(dim,10.0); // initialize x0 as 10.0 in all 10 dimensions
-CMAParameters<> cmaparams(dim,&x0.front(),sigma); // &x0.front() allows to turn the vector into a double*
+CMAParameters<> cmaparams(x0,sigma);
 cmaparams.set_mt_feval(true); // activates the parallel evaluation
 ```
 
