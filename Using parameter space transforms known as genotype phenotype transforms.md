@@ -85,7 +85,7 @@ int main(int argc, char *argv[])
   std::vector<double> x0(dim,1.0);
   double sigma = 0.1;                                                    
   GenoPheno<> gp(genof,phenof);
-  CMAParameters<> cmaparams(dim,&x0.front(),sigma,-1,0,gp); // -1 for automatically decided lambda.             
+  CMAParameters<> cmaparams(x0,sigma,-1,0,gp); // -1 for automatically decided lambda.             
   CMASolutions cmasols = cmaes<>(fsphere,cmaparams);
   std::cout << "best solution: " << cmasols << std::endl;
   std::cout << "optimization took " << cmasols.elapsed_time() / 1000.0 << " seconds\n";
