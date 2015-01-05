@@ -1,34 +1,26 @@
 ### This is support for black-box optimization with CMA-ES from within ROOT (http://root.cern.ch/drupal/).
 
-**This is a work in progress, support for ROOT is under continuous improvement, see https://github.com/beniz/libcmaes/issues/13 **
+** This work is improved when needed, see status here: https://github.com/beniz/libcmaes/issues/13 **
 
-libcmaes can be used from CERN's ROOT6 as a replacement or addition to Minuit2 optimizer. It is designed to be used from ROOT6 **exactly** as Minuit2 is used, so code using Minuit2 should be easily run against CMA-ES.
+** This work may be about to enter ROOT repository, follow integration here: 
+https://github.com/root-mirror/root/pull/40 **
+
+libcmaes can be used from CERN's ROOT6 as a seamless replacement or addition to Minuit2 optimizer. It is designed to be used from ROOT6 **exactly** as Minuit2 is used, so code using Minuit2 should be easily run against CMA-ES.
 
 Below are instructions for testing it out. 
 
 ### Building ROOT6 and libcmaes
-As for now, the only way to use libcmaes is from ROOT6, using the following special repository, and compiling it from sources (1): https://github.com/beniz/root/tree/cmaes4root_master
-
-Proceed with the following steps:
-* get and install libcmaes into your home repository (or globally on your system, remove the --prefix option to the configure script below):
-```
-git clone https://github.com/beniz/libcmaes.git
-cd libcmaes
-./autogen.sh
-./configure --prefix=/home/yourusername
-make
-make install
-```
+As for now, the only way to use libcmaes is from ROOT6, using the following special repository, and compiling it from sources (1): https://github.com/beniz/root
 
 * get ROOT6 from https://github.com/beniz/root/tree/cmaes4root_master, configure & compile it (this will take a while) (2):
 ````
-git clone https://github.com/beniz/root.git cmaes4root
-cd cmaes4root
-git checkout cmaes4root_master
+git clone https://github.com/beniz/root.git
 cd root
 ```
+It is recommended to build with cmake, see below.
 
 #### Build with autoconf (configure) ####
+For this, you need to have libcmaes installed already, see https://github.com/beniz/libcmaes/wiki
 ```
 ./configure --enable-minuit2 --enable-roofit --enable-python --with-cmaes-incdir=/home/yourusername/include/libcmaes --with-cmaes-libdir=/home/yourusername/lib
 make
@@ -36,19 +28,10 @@ make
 use make -jx where x is the number of cores on your system in order to minimize the building time.
 
 #### Build with cmake ####
-If you have pkg-config and libcmaes installed:
-```
-export PKG_CONFIG_PATH=/home/yourusername/lib/pkgconfig
-mkdir mybuild
-cd mybuild
-cmake ..
-make
-```
-otherwise:
 ````
 mkdir mybuild
 cd mybuild
-cmake ../ -DLIBCMAES_INCLUDE_DIR="/path/to/libcmaes/src;/path/to/libcmaes/;/path/to/eigen3" -DLIBCMAES_LIBRARIES="/path/to/libcmaes/src/.libs"
+cmake ../ -Dall=on -Dtesting=on -Dlibcmaes=on
 make
 ````
 use make -jx where x is the number of cores on your system in order to minimize the building time.
