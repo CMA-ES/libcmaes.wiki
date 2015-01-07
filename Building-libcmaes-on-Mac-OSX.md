@@ -64,10 +64,6 @@ make
 should return results of a run on fsphere in 2-D.
 
 ### Building the library with Python bindings
-Python bindings are yet not part of the production code, so switch to the dedicated branch:
-```
-git checkout python
-```
 The bindings have dependencies on:
 - boost-python
 - numpy
