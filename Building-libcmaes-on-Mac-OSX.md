@@ -1,7 +1,31 @@
 ### Building libcmaes
 
-Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well:
+Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well.
 
+## Quickstart
+- install macports
+- install required packages
+```
+sudo port install autoconf
+sudo port install automake
+sudo port install eigen3
+sudo port install gflags
+```
+- build libcmaes
+````
+git clone https://github.com/beniz/libcmaes.git
+cd libcmaes
+./autogen.sh
+./configure --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS="-I/opt/local/include -O3" LDADD=-lgflags LDFLAGS=-L/opt/local/lib
+make
+````
+- test libcmaes
+````
+./tests/test_functions
+````
+should return results of a run on fsphere in 2-D.
+
+## Building with gcc (more complicated)
 * install macports and export PATH:
 ````
 export PATH=$PATH:/opt/local/bin:/opt/local/sbin:/usr/bin:/usr/local/git/bin
