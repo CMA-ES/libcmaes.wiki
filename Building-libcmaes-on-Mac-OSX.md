@@ -14,6 +14,7 @@ sudo port install gflags
 - build libcmaes
 ````
 git clone https://github.com/beniz/libcmaes.git
+git checkout dev
 cd libcmaes
 ./autogen.sh
 ./configure --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS="-I/opt/local/include -O3" LDADD=-lgflags LDFLAGS=-L/opt/local/lib
