@@ -2,7 +2,7 @@
 
 Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well.
 
-## Quickstart
+## Quickstart (recommended)
 - install macports
 - install required packages
 ```
