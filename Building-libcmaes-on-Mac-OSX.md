@@ -3,6 +3,7 @@
 Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well.
 
 ## Quickstart (recommended)
+### with macports
 - install macports
 - install required packages
 ```
@@ -11,6 +12,17 @@ sudo port install automake
 sudo port install eigen3
 sudo port install gflags
 ```
+### with homebrew
+```
+sudo brew autoconf
+sudo brew automake
+sudo brew libtool
+sudo brew eigen
+sudo brew gflags
+```
+(hint: a user reports gflags is better installed by hand)
+
+
 - build libcmaes
 ````
 git clone https://github.com/beniz/libcmaes.git
@@ -26,11 +38,17 @@ make
 ````
 should return results of a run on fsphere in 2-D.
 
-To use the Python bindings:
+To use the Python bindings 
+### with macports:
 - install the additional packages:
 ```
 sudo port install boost +gcc48
 sudo port install py-numpy
+```
+### with homebrew:
+```
+sudo brew install boost-python
+sudo brew install numpy
 ```
 - configure and compile:
 ```
