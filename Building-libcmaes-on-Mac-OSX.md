@@ -22,7 +22,7 @@ sudo brew gflags
 ```
 (hint: a user reports gflags is better installed by hand)
 
-
+### building the lib
 - build libcmaes
 ````
 git clone https://github.com/beniz/libcmaes.git
