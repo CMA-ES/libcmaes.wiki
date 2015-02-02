@@ -14,11 +14,11 @@ sudo port install gflags
 ```
 #### with homebrew
 ```
-sudo brew autoconf
-sudo brew automake
-sudo brew libtool
-sudo brew eigen
-sudo brew gflags
+sudo brew install autoconf
+sudo brew install automake
+sudo brew install libtool
+sudo brew install eigen
+sudo brew install gflags
 ```
 (hint: a user reports gflags is better installed by hand)
 
@@ -47,7 +47,7 @@ sudo port install py-numpy
 ```
 #### with homebrew:
 ```
-sudo brew install boost-python
+sudo brew install boost --with-python
 sudo brew install numpy
 ```
 
