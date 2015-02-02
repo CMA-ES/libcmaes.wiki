@@ -3,7 +3,7 @@
 Instructions for compiling on OSX Maverick (10.9) [untested on other versions] with Mac Ports. Similar instructions should work for Homebrew users as well.
 
 ## Quickstart (recommended)
-### with macports
+#### with macports
 - install macports
 - install required packages
 ```
@@ -12,7 +12,7 @@ sudo port install automake
 sudo port install eigen3
 sudo port install gflags
 ```
-### with homebrew
+#### with homebrew
 ```
 sudo brew autoconf
 sudo brew automake
@@ -39,17 +39,19 @@ make
 should return results of a run on fsphere in 2-D.
 
 To use the Python bindings 
-### with macports:
+#### with macports:
 - install the additional packages:
 ```
 sudo port install boost +gcc48
 sudo port install py-numpy
 ```
-### with homebrew:
+#### with homebrew:
 ```
 sudo brew install boost-python
 sudo brew install numpy
 ```
+
+#### build python bindings
 - configure and compile:
 ```
 ./configure --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS="-I/opt/local/include -O3 -I/opt/local//Library/Frameworks/Python.framework/Versions/2.7/include -I/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/numpy/core/include" LDADD=-lgflags LDFLAGS="-L/opt/local/lib" BOOST_LDFLAGS=-L/opt/local/lib --enable-python PYTHON=/opt/local/bin/python PYTHON_EXTRA_LDFLAGS="-u _PyMac_Error"  LDFLAGS="-L/opt/local/lib `python-config --ldflags` `python-config --libs`"
