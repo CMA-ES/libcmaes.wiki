@@ -124,7 +124,7 @@ export DYLD_LIBRARY_PATH=../src/.libs
 /opt/local/bin/python ptest_bounds.py
 ```
 
-### Building with Anacondat Python
+### Building with Anaconda Python
 
 Assuming that anaconda is installed in
 ```
@@ -144,9 +144,11 @@ mv download boost_1_57_0.tar.bz2
 tar xvjf boost_1_57_0.tar.bz2
 mkdir /Users/you/anaconda_boost_install
 cd boost_1_57_0
+# export PATH=/usr/bin:/bin:/usr/sbin:/sbin:  # might be necessary to prevent custom compilers be used
 ./bootstrap.sh --prefix=/Users/you/anaconda_boost_install/ --with-python=/Users/you/anaconda/bin/python2.7
 ./b2 link=shared
 ./b2 link=shared install
+# source ~/.bashrc  # get back $PATH
 ```
 - fix libboost-python against anaconda:
 ```
