@@ -53,3 +53,22 @@ cov = lcmaes.get_solution_cov(cmasols) # numpy array
 print "cov=",cov
 print "elapsed time=",cmasols.elapsed_time(),"ms"
 ```
+
+#### Supplement: building with Anaconda Python
+Assuming anaconda is installed in
+```
+/home/you/anaconda
+```
+the following steps should allow you to compile libcmaes and python bindings for anaconda and gcc (anaconda supplies a link to clang, which would otherwise be picked up by libcmaes, it is simpler with gcc).
+
+From within `libcmaes` repository:
+```
+export PATH=/home/you/bin:/home/you/anaconda/bin:$PATH
+export CXX=/usr/bin/g++
+export CC=/usr/bin/gcc
+./configure --enable-python
+make
+cd python
+export LD_LIBRARY_PATH=../src/.libs
+/home/you/anaconda/bin/python ptest.py
+```
