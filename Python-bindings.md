@@ -54,6 +54,43 @@ print "cov=",cov
 print "elapsed time=",cmasols.elapsed_time(),"ms"
 ```
 
+### Getting help on API:
+Full documentation is in code, and available from Python, such as:
+```
+python
+Python 2.7.8 (default, Oct 20 2014, 15:05:19) 
+[GCC 4.9.1] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import lcmaes
+>>> help(lcmaes.CMAParametersNB)
+```
+yields:
+```
+Help on class CMAParametersNB in module lcmaes:
+
+class CMAParametersNB(Boost.Python.instance)
+ |  CMAParameters object for problems with unbounded function parameters
+ |  
+ |  Method resolution order:
+ |      CMAParametersNB
+ |      Boost.Python.instance
+ |      __builtin__.object
+ |  
+ |  Methods defined here:
+ |  
+ |  __init__(...)
+ |      __init__( (object)arg1) -> None
+ |  
+ |  __reduce__ = <unnamed Boost.Python function>(...)
+ |  
+ |  dim(...)
+ |      dim( (CMAParametersNB)arg1) -> int :
+ |          return the problem dimension
+ |  
+ |  get_algo(...)
+ |      get_algo( (CMAParametersNB)arg1) -> int :
+ |          return the optimization algorithm code (0 to 14)
+ |  
 #### Supplement: building with Anaconda Python
 Assuming anaconda is installed in
 ```
