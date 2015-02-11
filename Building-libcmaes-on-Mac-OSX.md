@@ -123,3 +123,44 @@ cd python
 export DYLD_LIBRARY_PATH=../src/.libs
 /opt/local/bin/python ptest_bounds.py
 ```
+
+### Building with Anacondat Python
+
+Assuming that anaconda is installed in
+```
+/Users/you/anaconda
+```
+the following steps should allow you to compile libcmaes with python bindings for anaconda:
+- fix anaconda lib:
+```
+install_name_tool -id /Users/you/anaconda/lib/libpython2.7.dylib /Users/you/anaconda/lib/libpython2.7.dylib
+```
+- (re-)compile boost python
+```
+mkdir /Users/you/tmp
+cd /Users/you/tmp
+wget http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download
+mv download boost_1_57_0.tar.bz2
+tar xvjf boost_1_57_0.tar.bz2
+mkdir /Users/you/anaconda_boost_install
+cd boost_1_57_0
+./bootstrap.sh --prefix=/Users/you/anaconda_boost_install/ --with-python=/Users/you/anaconda/bin/python2.7
+./b2 link=shared
+./b2 link=shared install
+```
+- fix libboost-python against anaconda:
+```
+install_name_tool -id /Users/you/anaconda_boost_install/lib/libboost_python.dylib /Users/you/anaconda_boost_install/lib/libboost_python.dylib
+```
+- finally build libcmaes with python bindings for anaconda
+```
+export PATH=/Users/you/anaconda/bin:$PATH
+cd /path/to/libcmaes
+./configure --enable-python CXXFLAGS="-O2 -I/Users/you/anaconda/lib/python2.7/site-packages/numpy/core/include/ -I/Users/you/anaconda_boost_install/include" LDFLAGS="-L/Users/you/anaconda_boost_install/lib"
+make
+cd python
+export DYLD_LIBRARY_PATH=../src/.libs
+/Users/you/anaconda/bin/python ptest.py
+```
+
+TIP: if you have already compiled libcmaes, after the call to `configure`, do `cd python`, then `make clean && make`. This would recompile only the python bindings part, which is enough.
