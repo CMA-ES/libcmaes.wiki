@@ -158,7 +158,16 @@ install_name_tool -id /Users/you/anaconda_boost_install/lib/libboost_python.dyli
 ```
 export PATH=/Users/you/anaconda/bin:$PATH
 cd /path/to/libcmaes
+```
+If using 'brew':
 ./configure --enable-python CXXFLAGS="-O2 -I/Users/you/anaconda/lib/python2.7/site-packages/numpy/core/include/ -I/Users/you/anaconda_boost_install/include" LDFLAGS="-L/Users/you/anaconda_boost_install/lib"
+```
+else if using 'port':
+```
+./configure --enable-python --with-eigen3-include=/opt/local/include/eigen3 CXXFLAGS="-O2 -I/Users/you/anaconda/lib/python2.7/site-packages/numpy/core/include/ -I/Users/you/anaconda_boost_install/include" LDFLAGS="-L/Users/you/anaconda_boost_install/lib"
+```
+then:
+```
 make
 cd python
 export DYLD_LIBRARY_PATH=../src/.libs
