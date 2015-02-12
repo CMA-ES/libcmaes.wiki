@@ -160,6 +160,7 @@ export PATH=/Users/you/anaconda/bin:$PATH
 cd /path/to/libcmaes
 ```
 If using 'brew':
+```
 ./configure --enable-python CXXFLAGS="-O2 -I/Users/you/anaconda/lib/python2.7/site-packages/numpy/core/include/ -I/Users/you/anaconda_boost_install/include" LDFLAGS="-L/Users/you/anaconda_boost_install/lib"
 ```
 else if using 'port':
