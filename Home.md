@@ -40,7 +40,6 @@ git clone https://github.com/beniz/libcmaes.git
 ./configure
 make
 ```
-**IMPORTANT: clang has a bug that prevents it from compiling libcmaes, see [#19](https://github.com/beniz/libcmaes/issues/19)**
 
 To specify the location of your Eigen header repository, do:
 ```
