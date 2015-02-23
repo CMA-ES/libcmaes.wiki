@@ -1,3 +1,5 @@
+
+### Building the Python bindings
 These are instruction for building the Python bindings and running Python code on Linux. For building on Mac OSX see https://github.com/beniz/libcmaes/wiki/Building-libcmaes-on-Mac-OSX
 
 To build the Python bindings and use libcmaes from Python code:
