@@ -22,7 +22,31 @@ export LD_LIBRARY_PATH=/home/yourusername/lib
 python ptest.py
 ```
 
-Sample python code:
+### Python API
+
+#### Simplified pure Python API to libcmaes
+'dev' branch has a simplified Python interface, here is an example:
+```Python
+import lcmaes_interface as lci                                                                        
+                                                                                                          
+# setup input parameters                                                                              
+def myfun(x): return sum([xi**2 for xi in x])  # myfun accepts a list of numbers as input             
+dimension = 10                                                                                        
+x0 = [2.1] * dimension                                                                                
+sigma0 = 0.1                                                                                          
+                                                                                                          
+# run optimization via lci                                                                            
+res = lci.pcmaes(lci.to_fitfunc(myfun),                                                               
+                 lci.to_params(x0, sigma0,  # all remaining parameters are optional                   
+                     str_algo=b'aipop',  # b=bytes, because unicode fails                             
+                     lbounds=[-5] * dimension, ubounds=[5] * dimension,                               
+                     restarts=2,  # means 2 runs, i.e. one restart                                    
+                     )                                                                                
+                )                                                                                     lci.plot()  # plot from file set in lci.to_params 
+```
+
+#### Calling libcmaes from Python with bindings
+A slightly lower level and lower level way to use the Python bindings:
 ```Python
 import lcmaes
 
