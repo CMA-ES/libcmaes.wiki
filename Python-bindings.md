@@ -91,6 +91,8 @@ class CMAParametersNB(Boost.Python.instance)
  |      get_algo( (CMAParametersNB)arg1) -> int :
  |          return the optimization algorithm code (0 to 14)
  |  
+```
+
 #### Supplement: building with Anaconda Python
 Assuming anaconda is installed in
 ```
