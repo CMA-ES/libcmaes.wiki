@@ -34,6 +34,8 @@ CMA-ES complexity is quadratic the parameter space dimension. When this number b
 When facing such a problem, the alternative is to use separable (active) CMA-ES (sepacmaes), a variant that limits the covariance error update to the diagonal elements. The lack in precision then comes at the benefit of a complexity that is linear the parameter space dimension.
 
 #### Fixing one or more parameter values
+Note: use with caution
+
 The library supports fixing one or more parameters' values before optimization takes place or, when [more control](https://github.com/beniz/libcmaes/wiki/Defining-a-custom-algorithm-based-on-libcmaes-primitives) is required, at each iteration as needed.
 
 This is achieved by calling [CMAParameters.set_fixed_p](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAParameters.html#a73af8cdc07dc3388c40a27ddbdea96b4) function.
