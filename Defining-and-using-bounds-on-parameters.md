@@ -37,6 +37,12 @@ Simple call:
 CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy>>(fsphere,cmaparams);
 ```
 
+#### Retrieving the best solution
+Solutions provided by cmaes are stored in the transformed space, therefore in order to get the parameters, do not forget to use the phenotype transform:
+```
+Eigen::VectorXd bestparameters = gp.pheno(cmasols.get_best_seen_candidate().get_x_dvec());
+```
+
 #### Full example
 The following example is available in examples/sample-code-bounds.cc
 ```C++
@@ -69,7 +75,9 @@ int main(int argc, char *argv[])
 decided lambda, 0 is for random	seeding	of the internal generator.                                              
   cmaparams.set_algo(aCMAES);
   CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy>>(fsphere,cmaparams);
-  std::cout << "best solution: " << cmasols << std::endl;
+  std::cout << "best solution: ";
+  cmasols.print(std::cout,0,gp);
+  std::cout << std::endl;
   std::cout << "optimization took " << cmasols.elapsed_time() / 1000.0 << " seconds\n";
   return cmasols.run_status();
 }
