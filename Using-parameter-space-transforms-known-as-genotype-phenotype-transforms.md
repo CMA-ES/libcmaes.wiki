@@ -28,6 +28,8 @@ for (int i=0;i<dim;i++)
 GenoPheno<pwqBoundStrategy,linScalingStrategy> gp(lbounds,ubounds,dim);
 CMAParameters<GenoPheno<pwqBoundStrategy,linScalingStrategy>> cmaparams(dim,&x0.front(),sigma,-1,0,gp);
 CMASolutions cmasols = cmaes<GenoPheno<pwqBoundStrategy,linScalingStrategy>>(fsphere,cmaparams);
+// Converting solution back into the parameter space
+Eigen::VectorXd bestparameters = gp.pheno(cmasols.get_best_seen_candidate().get_x_dvec());
 ```
 
 - when the parameter space (or most of it) is unbounded, but that a scaling vector is known. This typically happens when the initial estimated error sigmai of each parameter i is known, and therefore the scaling vector is given by:
