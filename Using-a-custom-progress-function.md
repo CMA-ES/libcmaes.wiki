@@ -25,7 +25,7 @@ FitFunc rosenbrock = [](const double *x, const int N)
 
 ProgressFunc<CMAParameters<>,CMASolutions> select_time = [](const CMAParameters<> &cmaparams, const CMASolutions &cmasols)
 {
-  if (cmasols._niter % 1000 == 0)
+  if (cmasols.niter() % 1000 == 0)
     std::cerr << cmasols.elapsed_last_iter() << std::endl;
   return 0;
 };
