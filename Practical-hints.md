@@ -11,7 +11,7 @@ the optimum that is looked after should better not be far away from the interval
 Active CMA-ES as 'aCMAES' as in 
 ```C++
 CMAParameters<> cmaparams(...);
-cmaparams._algo = aCMAES;
+cmaparams.set_algo(aCMAES);
 ```
 is probably the best algorithm in most cases. 
 
