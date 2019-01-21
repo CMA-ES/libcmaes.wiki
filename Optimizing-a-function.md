@@ -30,7 +30,7 @@ CMAParameters<> cmaparams(x0,sigma);
 cmaparams.set_algo(aCMAES);  // select active CMA-ES as algorithm (default is CMA-ES).
 ```
 The full API of the CMAParameters object has more abilities such as control of tolerance, function evaluation budget, number of offsprings per generation etc... For instance:
-```
+```C++
 cmaparams.set_max_fevals(10000); // limits the number of function evaluations to 10000
 cmaparams.set_max_iter(100000); // limits the number of iterations of the algorithms to 1000000
 cmaparams.set_ftarget(1e-8); // stops the optimization whenever the objective function values gets below 1e-8
@@ -55,6 +55,7 @@ One of the main element to first check is the final status of the optimization p
 #### Error codes
 The following error codes are available, as defined in [CMAStopCriteria](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1CMAStopCriteria.html):
 
+```C++
     CONT = 0,
     AUTOMAXITER = 7,
     TOLHISTFUN = 1, // convergence                                                                              
@@ -68,10 +69,11 @@ The following error codes are available, as defined in [CMAStopCriteria](http://
     MAXFEVALS = 8,
     MAXITER = 9,
     FTARGET = 10 // success 
+```
 
 #### Solution, Error covariance matrix and Expected Distance to the Minimum (EDM)
 The best solution is obtained as a [Candidate](http://beniz.github.io/libcmaes/doc/html/classlibcmaes_1_1Candidate.html) object:
-```
+```C++
 Candidate bcand = cmasols.best_candidate();
 double fmin = bcand.get_fvalue(); // min objective function value the optimizer converged to
 std::vector<double> x_stdv = bcand.get_x(); // vector of objective function parameters at minimum.
@@ -81,10 +83,10 @@ double edm = cmasols.edm(); // expected distance to the minimum.
 ```
 
 A copy of the error covariance matrix can be obtained from the CMASolutions object:
-```
+```C++
 dMat err_cov = cmasols.cov();
 ```
 where dMat is an Eigen3 matrix. It can easily be converted to a array of double:
-```
+```C++
 double* derr_cov = err_cov.data();
 ```
