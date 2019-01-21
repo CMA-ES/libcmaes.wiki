@@ -74,7 +74,9 @@ The best solution is obtained as a [Candidate](http://beniz.github.io/libcmaes/d
 ```
 Candidate bcand = cmasols.best_candidate();
 double fmin = bcand.get_fvalue(); // min objective function value the optimizer converged to
-const double* x = bcand.get_x(); // vector of objective function parameters at minimum.
+std::vector<double> x_stdv = bcand.get_x(); // vector of objective function parameters at minimum.
+const double* x_dptr = bcand.get_x_ptr(); // vector of objective function parameters at minimum, as C-style double array
+Eigen::VectorXd x_ev = bcand.get_x(); // vector of objective function parameters at minimum, as Eigen vector
 double edm = cmasols.edm(); // expected distance to the minimum.
 ```
 
