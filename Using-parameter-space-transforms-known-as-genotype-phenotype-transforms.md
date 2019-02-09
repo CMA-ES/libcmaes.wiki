@@ -4,7 +4,7 @@ These transforms have a variety of usages, that can be combined:
 
 1- apply bound control to the original parameter space, see [Bounds on Parameters](https://github.com/beniz/libcmaes/wiki/Defining-and-using-bounds-on-parameters) for the steps for applying bounds only without diving into the more complex transforms;
 
-2- apply a linear or non-linear transformation to the phenotype space in order to achieve similar sensitivity across all parameters (see [Nikolaus Hansen's page](https://www.lri.fr/~hansen/cmaes_inmatlab.html#practical) for more hints about this);
+2- apply a linear or non-linear transformation to the phenotype space in order to achieve similar sensitivity across all parameters (see [Nikolaus Hansen's page](http://cma.gforge.inria.fr/cmaes_sourcecode_page.html#practical) for more hints about this);
 
 3- apply a custom transform, as needed by external applications.
 
